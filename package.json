@@ -1,0 +1,33 @@
+{
+  "name": "personal-accounting",
+  "version": "1.0.0",
+  "description": "个人记账本 - 自然语言智能记账",
+  "main": "main.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:portable": "electron-builder --win portable",
+    "build:installer": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.personal.accounting",
+    "productName": "个人记账本",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    }
+  }
+}

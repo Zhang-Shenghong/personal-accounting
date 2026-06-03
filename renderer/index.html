@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人记账本</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ── Header ─────────────────────────────────────── -->
+  <header class="app-header">
+    <h1>💰 个人记账本</h1>
+    <button id="btn-settings" class="icon-btn" title="设置">⚙️</button>
+  </header>
+
+  <!-- ── Input Panel ────────────────────────────────── -->
+  <section class="input-panel card">
+    <div class="input-row">
+      <input
+        type="text"
+        id="input-bill"
+        class="bill-input"
+        placeholder="输入账单，如：下午3点 买咖啡 30元、50块 打车 昨天、$25 lunch 12:30"
+        autofocus
+      >
+      <button id="btn-submit" class="btn-primary">记一笔</button>
+    </div>
+    <div class="quick-buttons">
+      <span class="quick-label">快捷日期：</span>
+      <button class="btn-quick" data-date="今天">今天</button>
+      <button class="btn-quick" data-date="昨天">昨天</button>
+      <button class="btn-quick" data-date="前天">前天</button>
+    </div>
+    <div id="preview-area" class="preview-area">
+      <span class="preview-hint">输入后这里会显示解析预览…</span>
+    </div>
+    <div id="parse-error" class="parse-error hidden"></div>
+  </section>
+
+  <!-- ── Stats Bar ──────────────────────────────────── -->
+  <section class="stats-bar">
+    <div class="stat-card" id="stat-total">
+      <div class="stat-label">本月支出</div>
+      <div class="stat-value">¥ 0.00</div>
+    </div>
+    <div class="stat-card" id="stat-count">
+      <div class="stat-label">本月笔数</div>
+      <div class="stat-value">0 笔</div>
+    </div>
+    <div class="stat-card" id="stat-avg">
+      <div class="stat-label">日均支出</div>
+      <div class="stat-value">¥ 0.00</div>
+    </div>
+    <div class="stat-card" id="stat-income">
+      <div class="stat-label">本月收入</div>
+      <div class="stat-value income">¥ 0.00</div>
+    </div>
+  </section>
+
+  <!-- ── Category Breakdown ─────────────────────────── -->
+  <section class="category-panel card">
+    <div class="section-header">
+      <h2>📊 分类占比</h2>
+      <select id="stats-period" class="period-select">
+        <option value="month">本月</option>
+        <option value="lastMonth">上月</option>
+        <option value="year">今年</option>
+      </select>
+    </div>
+    <div id="category-bars" class="category-bars">
+      <p class="empty-hint">暂无数据</p>
+    </div>
+  </section>
+
+  <!-- ── Records Table ──────────────────────────────── -->
+  <section class="records-panel card">
+    <div class="section-header">
+      <h2>📋 账单记录</h2>
+      <div class="header-actions">
+        <button id="btn-export" class="btn-small">导出 CSV</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <div class="filter-chips" id="filter-chips">
+        <button class="chip active" data-cat="全部">全部</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="🔍 搜索描述…" class="search-input">
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+      <table id="records-table">
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="datetime">日期 ▼</th>
+            <th class="sortable" data-sort="category">分类</th>
+            <th>描述</th>
+            <th class="sortable" data-sort="amount">金额</th>
+            <th class="sortable" data-sort="type">类型</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <tr><td colspan="6" class="empty-hint">暂无账单记录，快去记一笔吧！</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination">
+      <span class="record-count">共 0 条记录</span>
+      <div class="page-controls">
+        <button id="btn-prev" disabled>上一页</button>
+        <span id="page-info">第 1/1 页</span>
+        <button id="btn-next" disabled>下一页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Settings Modal ─────────────────────────────── -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>⚙️ 设置</h2>
+        <button id="btn-close-settings" class="icon-btn">✖️</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-section">
+          <h3>主题</h3>
+          <label class="toggle-label">
+            <input type="checkbox" id="theme-toggle">
+            <span>深色模式</span>
+          </label>
+        </div>
+        <div class="settings-section">
+          <h3>分类关键词</h3>
+          <p class="settings-hint">编辑各分类的关键词（用逗号分隔），修改后点击保存。</p>
+          <div id="keyword-editor"></div>
+          <button id="btn-save-keywords" class="btn-primary">保存关键词</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Scripts (order matters) ────────────────────── -->
+  <script src="parser.js"></script>
+  <script src="classifier.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
